@@ -1,0 +1,93 @@
+[build-system]
+requires = ["setuptools>=45", "wheel", "setuptools_scm[toml]>=6.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "e2e-flp-llmops"
+version = "0.1.0"
+description = "End-to-end facility layout planning system with LLM operations"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "E2E FLP LLMOps Team"}
+]
+keywords = ["facility-layout", "optimization", "mcp", "llm", "nevergrad"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Optimization",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+requires-python = ">=3.8"
+dependencies = [
+    "numpy>=1.21.0",
+    "fastmcp>=0.1.0",
+    "nevergrad>=0.12.0",
+    "matplotlib>=3.5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "black>=22.0",
+    "isort>=5.0",
+    "flake8>=5.0",
+    "mypy>=0.900",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/e2e-flp-llmops"
+Repository = "https://github.com/yourusername/e2e-flp-llmops"
+Documentation = "https://github.com/yourusername/e2e-flp-llmops#readme"
+"Bug Reports" = "https://github.com/yourusername/e2e-flp-llmops/issues"
+
+[project.scripts]
+coord-server = "MCP.server_coord_mcp:main"
+optimization-server = "MCP.server_optimization_mcp:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["MCP*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.yml", "*.yaml"]
+
+[tool.black]
+line-length = 80
+target-version = ['py38']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.isort]
+profile = "black"
+line_length = 80
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-ra -q --strict-markers"
+testpaths = ["tests"]

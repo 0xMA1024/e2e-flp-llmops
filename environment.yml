@@ -1,0 +1,19 @@
+name: e2e-flp-llmops
+channels:
+  - defaults
+  - conda-forge
+
+dependencies:
+  - python=3.10
+  - numpy>=1.21
+  - matplotlib>=3.5
+  - pip
+  - pip:
+    - fastmcp>=0.1.0
+    - nevergrad>=0.12.0
+
+# Optional dev dependencies
+# To create the environment with dev extras, run:
+# conda env create -f environment.yml
+# conda activate e2e-flp-llmops
+# pip install -e .[dev]

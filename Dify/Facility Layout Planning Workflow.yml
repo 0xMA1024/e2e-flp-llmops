@@ -1,0 +1,1633 @@
+app:
+  description: ''
+  icon: 🏭
+  icon_background: '#D5F5F6'
+  mode: workflow
+  name: Facility Layout Planning Workflow
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/openai:0.0.29@9e17ae8073fe53c282e9dc411e76a3cc52f8e794e4cc2499d204502086871c53
+kind: app
+version: 0.4.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInLoop: false
+        sourceType: agent
+        targetType: end
+      id: 1757331125927-source-1751031662431-target
+      source: '1757331125927'
+      sourceHandle: source
+      target: '1751031662431'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: agent
+        targetType: agent
+      id: 1757330259625-source-1757331125927-target
+      source: '1757330259625'
+      sourceHandle: source
+      target: '1757331125927'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: agent
+        targetType: agent
+      id: 1758190831472-source-1757330259625-target
+      source: '1758190831472'
+      sourceHandle: source
+      target: '1757330259625'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: llm
+      id: 1751027130269-source-1758192209952-target
+      source: '1751027130269'
+      sourceHandle: source
+      target: '1758192209952'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: agent
+      id: 1758192209952-source-1758190831472-target
+      source: '1758192209952'
+      sourceHandle: source
+      target: '1758190831472'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: 'Upload layout image
+
+          Set initial parameters
+
+          Select the optimization algorithms'
+        selected: false
+        title: ' initialization Setup'
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - image
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          label: Layout Image
+          max_length: 48
+          options: []
+          required: false
+          type: file
+          variable: img_layout
+        - default: "[\n        [0, 1, 2, 0, 4, 2, 1, 1, 1, 4, 5],\n        [1, 0,\
+            \ 0, 2, 3, 3, 0, 0, 3, 0, 1],\n        [2, 0, 0, 2, 1, 2, 0, 2, 3, 1,\
+            \ 0],\n        [0, 2, 2, 0, 4, 0, 2, 1, 1, 3, 1],\n        [4, 3, 1, 4,\
+            \ 0, 2, 1, 2, 0, 0, 0],\n        [2, 3, 2, 0, 2, 0, 1, 1, 4, 0, 0],\n\
+            \        [1, 0, 0, 2, 1, 1, 0, 3, 2, 1, 0],\n        [1, 0, 2, 1, 2, 1,\
+            \ 3, 0, 0, 1, 3],\n        [1, 3, 3, 1, 0, 4, 2, 0, 0, 3, 1],\n      \
+            \  [4, 0, 1, 3, 0, 0, 1, 1, 3, 0, 1],\n        [5, 1, 0, 1, 0, 0, 0, 3,\
+            \ 1, 1, 0]\n        ]"
+          label: transport_demand
+          max_length: 2048
+          options: []
+          required: false
+          type: paragraph
+          variable: transport_demand
+        - label: Selection Algorithm
+          max_length: 48
+          options:
+          - All
+          - PSO
+          - TwoPointsDE
+          - CMA
+          - RandomSearch
+          - NGOpt
+          - Portfolio
+          - TBPSA
+          required: false
+          type: select
+          variable: algorithm
+        - default: '[18, 21, 14, 16, 5, 10, 35, 8, 20, 15, 22]'
+          label: Length of the modules (sorted by sequence in the original layout)
+          max_length: 100
+          options: []
+          required: false
+          type: paragraph
+          variable: initial_module_lengths
+      height: 227
+      id: '1751027130269'
+      position:
+        x: -133.0164519780728
+        y: -209.74311417627536
+      positionAbsolute:
+        x: -133.0164519780728
+        y: -209.74311417627536
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: Overview of results and insights from the planning workflow
+        outputs:
+        - value_selector:
+          - '1757331125927'
+          - text
+          value_type: string
+          variable: text
+        selected: false
+        title: Summary Report
+        type: end
+      height: 133
+      id: '1751031662431'
+      position:
+        x: 993.2355229537957
+        y: -209.74311417627536
+      positionAbsolute:
+        x: 993.2355229537957
+        y: -209.74311417627536
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        agent_parameters:
+          instruction:
+            type: constant
+            value: "Your task is to aggregate the raw data of \"QUERY\" into JSON\
+              \ format and then pass it to an external MCP tool for invoking optimization\
+              \ algorithms. You should directly output the JSON-formatted response\
+              \ from external MCP tool without any additional explanations or special\
+              \ characters.\n\nHere is a clear JSON schema template to use when calling\
+              \ the run_optimization tool:\n{\n  // List of selected optimization\
+              \ algorithm names to run. Use a single optimizer (e.g., [\"the_name_of_optimizer\"\
+              ]) or [\"All\"] to run all available optimizers.\n  \"opt_names\": [\"\
+              \"],\n  // List of room lengths. Each number represents the length of\
+              \ a room.\n  \"room_lengths\": [40, 30, 30],\n  // List of module lengths.\
+              \ Each number represents the length of a module to be assigned to a\
+              \ room.\n  \"module_lengths\": [18, 21, 14],\n  // Door positions for\
+              \ each room, grouped by rows. Each string is either \"top\" or \"bottom\"\
+              .\n  \"door_positions\": [\n    [\"top\", \"bottom\", \"bottom\"]\n\
+              \  ],\n  // Transport demand matrix. Each entry [i][j] is the transport\
+              \ demand from module i to module j.\n  \"transport_demand\": [\n   \
+              \ [0, 1, 2],\n    [1, 0, 0],\n    [2, 0, 0]\n  ],\n  // Distance matrix.\
+              \ Each entry [i][j] is the distance from room i to room j.\n  \"distance_matrix\"\
+              : [\n    [0, 95, 115],\n    [95, 0, 30],\n    [115, 30, 0]\n  ]\n}\n\
+              \n\nRules:\n1) The data passed to the MCP tool must be exactly one JSON\
+              \ object for parsing by Python program and nothing else (no surrounding\
+              \ backticks, no explanation).\n2) All numeric values must be numbers\
+              \ (no quotes, no extra spaces, no leading zeros).\n3) Matrices: each\
+              \ matrix row must be one single-line array (no line breaks inside a\
+              \ row). Example row: [1,2,3]\n4) Arrays must be comma-separated, no\
+              \ trailing commas. Use double quotes only for keys and string values.\n\
+              5) Keep key order as the schema and return exactly those keys.\n6) Raw\
+              \ data must be transmitted in complete form; the use of ellipses to\
+              \ replace data is prohibited.\n\nYou must use the provided tool to perform\
+              \ the calculation."
+          maximum_iterations:
+            type: constant
+            value: 2
+          model:
+            type: constant
+            value:
+              completion_params:
+                frequency_penalty: 0.1
+                max_tokens: 6000
+                presence_penalty: 0.1
+                temperature: 0.8
+                top_p: 0.9
+              mode: chat
+              model: gpt-4.1-mini-2025-04-14
+              model_type: llm
+              provider: langgenius/openai/openai
+              type: model-selector
+          query:
+            type: constant
+            value: 'Here is the raw data, you must include them completely in the
+              JSON:
+
+              Selected optimization algorithm (variable name: opt_names): {{#1751027130269.algorithm#}}
+
+              transportation demand (variable name: transport_demand): {{#1751027130269.transport_demand#}}
+
+              lengths of initial modules (variable name: module_lengths): {{#1751027130269.initial_module_lengths#}}
+
+              transportation distance matrix (variable name: distance_matrix): {{#1758190831472.text#}}
+
+
+              room_lengths and door_positions are two parameters you must extract
+              from the raw data from visual LLM. You need to merge the data from each
+              row into a Python list:
+
+              lengths of rooms (variable name: room_lengths);
+
+              door position list (variable name: door_positions).
+
+              The raw data from visual LLM: {{#1758192209952.text#}}'
+          tools:
+            type: constant
+            value:
+            - enabled: true
+              extra:
+                description: "Run multiple Nevergrad optimizers and return results.\n\
+                  \nArgs:\n    {\n    // List of selected optimization algorithm names\
+                  \ to run. Use a single optimizer (e.g., [\"the_name_of_optimizer\"\
+                  ]) or [\"All\"] to run all available optimizers.\n    \"opt_names\"\
+                  : [\"\"],\n    // List of room lengths. Each number represents the\
+                  \ length of a room.\n    \"room_lengths\": [40, 30, 30],\n    //\
+                  \ List of module lengths. Each number represents the length of a\
+                  \ module to be assigned to a room.\n    \"module_lengths\": [18,\
+                  \ 21, 14],\n    // Door positions for each room, grouped by rows.\
+                  \ Each string is either \"top\" or \"bottom\".\n    \"door_positions\"\
+                  : [\n        [\"top\", \"bottom\", \"bottom\"]\n    ],\n    // Transport\
+                  \ demand matrix. Each entry [i][j] is the transport demand from\
+                  \ module i to module j.\n    \"transport_demand\": [\n        [0,\
+                  \ 1, 2],\n        [1, 0, 0],\n        [2, 0, 0]\n    ],\n    //\
+                  \ Distance matrix. Each entry [i][j] is the distance from room i\
+                  \ to room j.\n    \"distance_matrix\": [\n        [0, 95, 115],\n\
+                  \        [95, 0, 30],\n        [115, 30, 0]\n    ]\n    }\n\nReturns:\n\
+                  \    A dictionary containing the input problem data, per-optimizer\n\
+                  \    results."
+              parameters:
+                budget:
+                  auto: 1
+                  value: null
+                distance_matrix:
+                  auto: 1
+                  value: null
+                door_positions:
+                  auto: 1
+                  value: null
+                module_lengths:
+                  auto: 1
+                  value: null
+                opt_names:
+                  auto: 1
+                  value: null
+                problem_data:
+                  auto: 1
+                  value: null
+                room_lengths:
+                  auto: 1
+                  value: null
+                transport_demand:
+                  auto: 1
+                  value: null
+              provider_name: mcp-optimization
+              provider_show_name: optimization
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: problem_data
+                  ja_JP: problem_data
+                  pt_BR: problem_data
+                  zh_Hans: problem_data
+                llm_description: ''
+                max: null
+                min: null
+                name: problem_data
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: budget
+                  ja_JP: budget
+                  pt_BR: budget
+                  zh_Hans: budget
+                llm_description: ''
+                max: null
+                min: null
+                name: budget
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: number
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: opt_names
+                  ja_JP: opt_names
+                  pt_BR: opt_names
+                  zh_Hans: opt_names
+                llm_description: ''
+                max: null
+                min: null
+                name: opt_names
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: room_lengths
+                  ja_JP: room_lengths
+                  pt_BR: room_lengths
+                  zh_Hans: room_lengths
+                llm_description: ''
+                max: null
+                min: null
+                name: room_lengths
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: module_lengths
+                  ja_JP: module_lengths
+                  pt_BR: module_lengths
+                  zh_Hans: module_lengths
+                llm_description: ''
+                max: null
+                min: null
+                name: module_lengths
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: door_positions
+                  ja_JP: door_positions
+                  pt_BR: door_positions
+                  zh_Hans: door_positions
+                llm_description: ''
+                max: null
+                min: null
+                name: door_positions
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: transport_demand
+                  ja_JP: transport_demand
+                  pt_BR: transport_demand
+                  zh_Hans: transport_demand
+                llm_description: ''
+                max: null
+                min: null
+                name: transport_demand
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: distance_matrix
+                  ja_JP: distance_matrix
+                  pt_BR: distance_matrix
+                  zh_Hans: distance_matrix
+                llm_description: ''
+                max: null
+                min: null
+                name: distance_matrix
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              settings: {}
+              tool_description: "Run multiple Nevergrad optimizers and return results.\n\
+                \nArgs:\n    {\n    // List of selected optimization algorithm names\
+                \ to run. Use a single optimizer (e.g., [\"the_name_of_optimizer\"\
+                ]) or [\"All\"] to run all available optimizers.\n    \"opt_names\"\
+                : [\"\"],\n    // List of room lengths. Each number represents the\
+                \ length of a room.\n    \"room_lengths\": [40, 30, 30],\n    // List\
+                \ of module lengths. Each number represents the length of a module\
+                \ to be assigned to a room.\n    \"module_lengths\": [18, 21, 14],\n\
+                \    // Door positions for each room, grouped by rows. Each string\
+                \ is either \"top\" or \"bottom\".\n    \"door_positions\": [\n  \
+                \      [\"top\", \"bottom\", \"bottom\"]\n    ],\n    // Transport\
+                \ demand matrix. Each entry [i][j] is the transport demand from module\
+                \ i to module j.\n    \"transport_demand\": [\n        [0, 1, 2],\n\
+                \        [1, 0, 0],\n        [2, 0, 0]\n    ],\n    // Distance matrix.\
+                \ Each entry [i][j] is the distance from room i to room j.\n    \"\
+                distance_matrix\": [\n        [0, 95, 115],\n        [95, 0, 30],\n\
+                \        [115, 30, 0]\n    ]\n    }\n\nReturns:\n    A dictionary\
+                \ containing the input problem data, per-optimizer\n    results."
+              tool_label: run_optimization
+              tool_name: run_optimization
+              type: mcp
+            - enabled: false
+              extra:
+                description: "Create a layout plot from input JSON and save/publish\
+                  \ a PNG.\n\nTool-level JSON schema and example (authoritative for\
+                  \ LLM/Dify callers):\n\n{\n\"module_lengths\": { \"type\": \"array\"\
+                  , \"items\": { \"type\": \"array\", \"items\": { \"type\": \"number\"\
+                  \ } } },\n\"room_lengths\": { \"type\": \"array\", \"items\": {\
+                  \ \"type\": \"number\" } },\n\"door_positions\": { \"type\": \"\
+                  array\", \"items\": { \"anyOf\": [ { \"type\": \"string\" }, { \"\
+                  type\": \"array\", \"items\": { \"anyOf\": [ { \"type\": \"string\"\
+                  \ }, { \"type\": \"null\" } ] } } ] } },\n\"row_width\": { \"type\"\
+                  : \"number\" },\n\"row_height\": { \"type\": \"number\" },\n\"row_spacing\"\
+                  : { \"type\": \"number\" },\n\"cost\": { \"type\": [\"number\",\
+                  \ \"string\"] },\n\"algo\": { \"type\": \"string\" }\n},\n\n\nExample:\n\
+                  {\n  \"module_lengths\": [[18,21,14],[16,5,10,35],[8,20,15,22]],\n\
+                  \  \"room_lengths\": [40,30,30,20,20,15,45,15,30,25,30],\n  \"door_positions\"\
+                  : [\"top\",\"bottom\",\"bottom\",\"bottom\",\"bottom\",\"bottom\"\
+                  ,\"top\",\"top\",\"top\",\"bottom\",\"top\"],\n  \"row_width\":\
+                  \ 1,\n  \"row_spacing\": 2,\n  \"cost\": 100,\n  \"algo\": \"abc\"\
+                  \n}"
+              parameters:
+                output_dir:
+                  auto: 1
+                  value: null
+                run_output:
+                  auto: 1
+                  value: null
+              provider_name: mcp-optimization
+              provider_show_name: optimization
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                input_schema:
+                  additionalProperties: true
+                  title: Run Output
+                  type: object
+                label:
+                  en_US: run_output
+                  ja_JP: run_output
+                  pt_BR: run_output
+                  zh_Hans: run_output
+                llm_description: ''
+                max: null
+                min: null
+                name: run_output
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: object
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: output_dir
+                  ja_JP: output_dir
+                  pt_BR: output_dir
+                  zh_Hans: output_dir
+                llm_description: ''
+                max: null
+                min: null
+                name: output_dir
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              settings: {}
+              tool_description: "Create a layout plot from input JSON and save/publish\
+                \ a PNG.\n\nTool-level JSON schema and example (authoritative for\
+                \ LLM/Dify callers):\n\n{\n\"module_lengths\": { \"type\": \"array\"\
+                , \"items\": { \"type\": \"array\", \"items\": { \"type\": \"number\"\
+                \ } } },\n\"room_lengths\": { \"type\": \"array\", \"items\": { \"\
+                type\": \"number\" } },\n\"door_positions\": { \"type\": \"array\"\
+                , \"items\": { \"anyOf\": [ { \"type\": \"string\" }, { \"type\":\
+                \ \"array\", \"items\": { \"anyOf\": [ { \"type\": \"string\" }, {\
+                \ \"type\": \"null\" } ] } } ] } },\n\"row_width\": { \"type\": \"\
+                number\" },\n\"row_height\": { \"type\": \"number\" },\n\"row_spacing\"\
+                : { \"type\": \"number\" },\n\"cost\": { \"type\": [\"number\", \"\
+                string\"] },\n\"algo\": { \"type\": \"string\" }\n},\n\n\nExample:\n\
+                {\n  \"module_lengths\": [[18,21,14],[16,5,10,35],[8,20,15,22]],\n\
+                \  \"room_lengths\": [40,30,30,20,20,15,45,15,30,25,30],\n  \"door_positions\"\
+                : [\"top\",\"bottom\",\"bottom\",\"bottom\",\"bottom\",\"bottom\"\
+                ,\"top\",\"top\",\"top\",\"bottom\",\"top\"],\n  \"row_width\": 1,\n\
+                \  \"row_spacing\": 2,\n  \"cost\": 100,\n  \"algo\": \"abc\"\n}"
+              tool_label: plot_results
+              tool_name: plot_results
+              type: mcp
+        agent_strategy_label: FunctionCalling
+        agent_strategy_name: function_calling
+        agent_strategy_provider_name: langgenius/agent/agent
+        desc: 'Layout Optimizer
+
+          Depending on the optimization algorithms selected in the initialization,
+          to decide on the algorithm to be called and the parameters to be passed,
+          ultimately generating the results.'
+        meta:
+          minimum_dify_version: 1.7.0
+          version: 0.0.2
+        output_schema: null
+        plugin_unique_identifier: langgenius/agent:0.0.24@0274c08e62efaa28f6327e7bdba655e16559ec28d4f41f2fa3ef553e6327c0f6
+        selected: true
+        title: 'Agent: Optimizer'
+        tool_node_version: '2'
+        type: agent
+      height: 305
+      id: '1757330259625'
+      position:
+        x: 434.0903184178118
+        y: -209.74311417627536
+      positionAbsolute:
+        x: 434.0903184178118
+        y: -209.74311417627536
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        agent_parameters:
+          instruction:
+            type: constant
+            value: "System prompts:  \nYou are a factory layout planning expert. Please\
+              \ evaluate the solutions and analyze the results.\n\nUser prompts: \
+              \ \nYou will be given N sets of data:\n1. Transport Demand Matrix\n\
+              An n×n matrix representing the material transport demand between n production\
+              \ modules (M_1 to M_n).\n2. Transport Distance Matrix\nAn n×n matrix\
+              \ representing the transport distance between n production modules (M_1\
+              \ to M_n).\nThe total transport cost is calculated as the sum of the\
+              \ element-wise product (dot product) of these two matrices.\n3. Production\
+              \ Module Lengths\nA list of the lengths and arrangement order of M_1\
+              \ to M_n production modules, arranged from left to right, top to bottom.\n\
+              4. Factory Room Lengths\nA list of the lengths of each factory room.\
+              \ Each room must contain exactly one production module.\n5. Layout Optimization\
+              \ Results\nBy rearranging the allocation of production modules to rooms,\
+              \ the total transport cost can be effectively reduced. The upstream\
+              \ node will provide new arrangements of production modules (\"module_lengths_reordered_rows\"\
+              ) and their corresponding total transport costs (\"total_cost\"), generated\
+              \ by one or more optimization algorithms.\nThis is the data of Transport\
+              \ Demand Matrix: {{#1751027130269.transport_demand#}}\nThis is the upstream\
+              \ data of optimization results: {{#1757330259625.text#}}\n\nYour response\
+              \ should satisfy:\n- Your answer must consist solely of pure Markdown\
+              \ text, without any your explanation, or unrelated content.\n- The Markdown\
+              \ report should be structured in the following order:\n1. Summary of\
+              \ Results\nIndicate the initial transportation cost before optimization.\n\
+              Present the numerical results of the best optimization in a table and\
+              \ insert a visualization of the result using an image URL.  \nIf results\
+              \ from multiple optimization algorithms are included, display them in\
+              \ the table sorted by total transport cost (ascending), and bold the\
+              \ best result.  \nTo visualize the results, you need to use external\
+              \ tools to obtain the image URLs of the layouts.\n2. Solution Analysis\n\
+              Analyze the best solution by referencing the \"Transport Distance Matrix\"\
+              \ between production modules, with a focus on the underlying logic of\
+              \ reducing the transport distance between modules with high transport\
+              \ demand.\nThis is the data of \"Transport Distance Matrix\": {{#1758190831472.text#}}\n"
+          maximum_iterations:
+            type: constant
+            value: 2
+          model:
+            type: constant
+            value:
+              completion_params:
+                frequency_penalty: 0.1
+                max_tokens: 6000
+                presence_penalty: 0.1
+                temperature: 0.8
+                top_p: 0.9
+              mode: chat
+              model: gpt-4.1-mini-2025-04-14
+              model_type: llm
+              provider: langgenius/openai/openai
+              type: model-selector
+          query:
+            type: constant
+            value: "When invoking the tool, you must adopt the following data structures:\n\
+              \    {\n      \"module_lengths_reordered_rows\":  <list>,\n      \"\
+              room_lengths\": <list>,\n      \"door_positions\": <list>,\n      \"\
+              row_width\": <number>,\n      \"row_spacing\": <number>,\n      \"total_cost\"\
+              : <number>,\n      \"algo\": \"<string>\" {{#1751027130269.algorithm#}}.\n\
+              \    }\n\nmodule_lengths_reordered_rows and total_cost can be read in\
+              \ the upstream data: {{#1757330259625.text#}}.\n\nThe remaining parameters\
+              \ can be read in the raw data of visual LLM: {{#1758192209952.text#}}"
+          tools:
+            type: constant
+            value:
+            - enabled: false
+              extra:
+                description: "Run multiple Nevergrad optimizers and return results.\n\
+                  \nArgs:\n    {\n    // List of selected optimization algorithm names\
+                  \ to run. Use a single optimizer (e.g., [\"the_name_of_optimizer\"\
+                  ]) or [\"All\"] to run all available optimizers.\n    \"opt_names\"\
+                  : [\"\"],\n    // List of room lengths. Each number represents the\
+                  \ length of a room.\n    \"room_lengths\": [40, 30, 30],\n    //\
+                  \ List of module lengths. Each number represents the length of a\
+                  \ module to be assigned to a room.\n    \"module_lengths\": [18,\
+                  \ 21, 14],\n    // Door positions for each room, grouped by rows.\
+                  \ Each string is either \"top\" or \"bottom\".\n    \"door_positions\"\
+                  : [\n        [\"top\", \"bottom\", \"bottom\"]\n    ],\n    // Transport\
+                  \ demand matrix. Each entry [i][j] is the transport demand from\
+                  \ module i to module j.\n    \"transport_demand\": [\n        [0,\
+                  \ 1, 2],\n        [1, 0, 0],\n        [2, 0, 0]\n    ],\n    //\
+                  \ Distance matrix. Each entry [i][j] is the distance from room i\
+                  \ to room j.\n    \"distance_matrix\": [\n        [0, 95, 115],\n\
+                  \        [95, 0, 30],\n        [115, 30, 0]\n    ]\n    }\n\nReturns:\n\
+                  \    A dictionary containing the input problem data, per-optimizer\n\
+                  \    results."
+              parameters:
+                budget:
+                  auto: 1
+                  value: null
+                distance_matrix:
+                  auto: 1
+                  value: null
+                door_positions:
+                  auto: 1
+                  value: null
+                module_lengths:
+                  auto: 1
+                  value: null
+                opt_names:
+                  auto: 1
+                  value: null
+                problem_data:
+                  auto: 1
+                  value: null
+                room_lengths:
+                  auto: 1
+                  value: null
+                transport_demand:
+                  auto: 1
+                  value: null
+              provider_name: mcp-optimization
+              provider_show_name: optimization
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: problem_data
+                  ja_JP: problem_data
+                  pt_BR: problem_data
+                  zh_Hans: problem_data
+                llm_description: ''
+                max: null
+                min: null
+                name: problem_data
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: budget
+                  ja_JP: budget
+                  pt_BR: budget
+                  zh_Hans: budget
+                llm_description: ''
+                max: null
+                min: null
+                name: budget
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: number
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: opt_names
+                  ja_JP: opt_names
+                  pt_BR: opt_names
+                  zh_Hans: opt_names
+                llm_description: ''
+                max: null
+                min: null
+                name: opt_names
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: room_lengths
+                  ja_JP: room_lengths
+                  pt_BR: room_lengths
+                  zh_Hans: room_lengths
+                llm_description: ''
+                max: null
+                min: null
+                name: room_lengths
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: module_lengths
+                  ja_JP: module_lengths
+                  pt_BR: module_lengths
+                  zh_Hans: module_lengths
+                llm_description: ''
+                max: null
+                min: null
+                name: module_lengths
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: door_positions
+                  ja_JP: door_positions
+                  pt_BR: door_positions
+                  zh_Hans: door_positions
+                llm_description: ''
+                max: null
+                min: null
+                name: door_positions
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: transport_demand
+                  ja_JP: transport_demand
+                  pt_BR: transport_demand
+                  zh_Hans: transport_demand
+                llm_description: ''
+                max: null
+                min: null
+                name: transport_demand
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: distance_matrix
+                  ja_JP: distance_matrix
+                  pt_BR: distance_matrix
+                  zh_Hans: distance_matrix
+                llm_description: ''
+                max: null
+                min: null
+                name: distance_matrix
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              settings: {}
+              tool_description: "Run multiple Nevergrad optimizers and return results.\n\
+                \nArgs:\n    {\n    // List of selected optimization algorithm names\
+                \ to run. Use a single optimizer (e.g., [\"the_name_of_optimizer\"\
+                ]) or [\"All\"] to run all available optimizers.\n    \"opt_names\"\
+                : [\"\"],\n    // List of room lengths. Each number represents the\
+                \ length of a room.\n    \"room_lengths\": [40, 30, 30],\n    // List\
+                \ of module lengths. Each number represents the length of a module\
+                \ to be assigned to a room.\n    \"module_lengths\": [18, 21, 14],\n\
+                \    // Door positions for each room, grouped by rows. Each string\
+                \ is either \"top\" or \"bottom\".\n    \"door_positions\": [\n  \
+                \      [\"top\", \"bottom\", \"bottom\"]\n    ],\n    // Transport\
+                \ demand matrix. Each entry [i][j] is the transport demand from module\
+                \ i to module j.\n    \"transport_demand\": [\n        [0, 1, 2],\n\
+                \        [1, 0, 0],\n        [2, 0, 0]\n    ],\n    // Distance matrix.\
+                \ Each entry [i][j] is the distance from room i to room j.\n    \"\
+                distance_matrix\": [\n        [0, 95, 115],\n        [95, 0, 30],\n\
+                \        [115, 30, 0]\n    ]\n    }\n\nReturns:\n    A dictionary\
+                \ containing the input problem data, per-optimizer\n    results."
+              tool_label: run_optimization
+              tool_name: run_optimization
+              type: mcp
+            - enabled: true
+              extra:
+                description: "Create a layout plot from input JSON and save/publish\
+                  \ a PNG.\n\nTool-level JSON schema and example (authoritative for\
+                  \ LLM/Dify callers):\n\n{\n\"module_lengths\": { \"type\": \"array\"\
+                  , \"items\": { \"type\": \"array\", \"items\": { \"type\": \"number\"\
+                  \ } } },\n\"room_lengths\": { \"type\": \"array\", \"items\": {\
+                  \ \"type\": \"number\" } },\n\"door_positions\": { \"type\": \"\
+                  array\", \"items\": { \"anyOf\": [ { \"type\": \"string\" }, { \"\
+                  type\": \"array\", \"items\": { \"anyOf\": [ { \"type\": \"string\"\
+                  \ }, { \"type\": \"null\" } ] } } ] } },\n\"row_width\": { \"type\"\
+                  : \"number\" },\n\"row_height\": { \"type\": \"number\" },\n\"row_spacing\"\
+                  : { \"type\": \"number\" },\n\"cost\": { \"type\": [\"number\",\
+                  \ \"string\"] },\n\"algo\": { \"type\": \"string\" }\n},\n\n\nExample:\n\
+                  {\n  \"module_lengths\": [[18,21,14],[16,5,10,35],[8,20,15,22]],\n\
+                  \  \"room_lengths\": [40,30,30,20,20,15,45,15,30,25,30],\n  \"door_positions\"\
+                  : [\"top\",\"bottom\",\"bottom\",\"bottom\",\"bottom\",\"bottom\"\
+                  ,\"top\",\"top\",\"top\",\"bottom\",\"top\"],\n  \"row_width\":\
+                  \ 1,\n  \"row_spacing\": 2,\n  \"cost\": 100,\n  \"algo\": \"abc\"\
+                  \n}"
+              parameters:
+                output_dir:
+                  auto: 1
+                  value: null
+                run_output:
+                  auto: 1
+                  value: null
+              provider_name: mcp-optimization
+              provider_show_name: optimization
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                input_schema:
+                  additionalProperties: true
+                  title: Run Output
+                  type: object
+                label:
+                  en_US: run_output
+                  ja_JP: run_output
+                  pt_BR: run_output
+                  zh_Hans: run_output
+                llm_description: ''
+                max: null
+                min: null
+                name: run_output
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: object
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: output_dir
+                  ja_JP: output_dir
+                  pt_BR: output_dir
+                  zh_Hans: output_dir
+                llm_description: ''
+                max: null
+                min: null
+                name: output_dir
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              settings: {}
+              tool_description: "Create a layout plot from input JSON and save/publish\
+                \ a PNG.\n\nTool-level JSON schema and example (authoritative for\
+                \ LLM/Dify callers):\n\n{\n\"module_lengths\": { \"type\": \"array\"\
+                , \"items\": { \"type\": \"array\", \"items\": { \"type\": \"number\"\
+                \ } } },\n\"room_lengths\": { \"type\": \"array\", \"items\": { \"\
+                type\": \"number\" } },\n\"door_positions\": { \"type\": \"array\"\
+                , \"items\": { \"anyOf\": [ { \"type\": \"string\" }, { \"type\":\
+                \ \"array\", \"items\": { \"anyOf\": [ { \"type\": \"string\" }, {\
+                \ \"type\": \"null\" } ] } } ] } },\n\"row_width\": { \"type\": \"\
+                number\" },\n\"row_height\": { \"type\": \"number\" },\n\"row_spacing\"\
+                : { \"type\": \"number\" },\n\"cost\": { \"type\": [\"number\", \"\
+                string\"] },\n\"algo\": { \"type\": \"string\" }\n},\n\n\nExample:\n\
+                {\n  \"module_lengths\": [[18,21,14],[16,5,10,35],[8,20,15,22]],\n\
+                \  \"room_lengths\": [40,30,30,20,20,15,45,15,30,25,30],\n  \"door_positions\"\
+                : [\"top\",\"bottom\",\"bottom\",\"bottom\",\"bottom\",\"bottom\"\
+                ,\"top\",\"top\",\"top\",\"bottom\",\"top\"],\n  \"row_width\": 1,\n\
+                \  \"row_spacing\": 2,\n  \"cost\": 100,\n  \"algo\": \"abc\"\n}"
+              tool_label: plot_results
+              tool_name: plot_results
+              type: mcp
+        agent_strategy_label: FunctionCalling
+        agent_strategy_name: function_calling
+        agent_strategy_provider_name: langgenius/agent/agent
+        desc: 'Create visual results with a parametric plotting program;
+
+          Generate natural language explanation and planning summary'
+        meta:
+          minimum_dify_version: 1.7.0
+          version: 0.0.2
+        output_schema: null
+        plugin_unique_identifier: langgenius/agent:0.0.24@0274c08e62efaa28f6327e7bdba655e16559ec28d4f41f2fa3ef553e6327c0f6
+        selected: false
+        title: 'Agent: Summary'
+        tool_node_version: '2'
+        type: agent
+      height: 273
+      id: '1757331125927'
+      position:
+        x: 713.7824689943959
+        y: -209.74311417627536
+      positionAbsolute:
+        x: 713.7824689943959
+        y: -209.74311417627536
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        agent_parameters:
+          instruction:
+            type: constant
+            value: 'Calculate the distance matrix by the given JSON data. Output the
+              Python list directly as the result, without any additional explanation
+              or special formatting.
+
+
+              You must use the provided tool to perform the calculation.'
+          model:
+            type: constant
+            value:
+              completion_params:
+                frequency_penalty: 0.1
+                max_tokens: 6000
+                presence_penalty: 0.1
+                temperature: 0.8
+                top_p: 0.9
+              mode: chat
+              model: gpt-4.1-mini-2025-04-14
+              model_type: llm
+              provider: langgenius/openai/openai
+              type: model-selector
+          query:
+            type: constant
+            value: 'JSON data: {{#1758192209952.text#}}'
+          tools:
+            type: constant
+            value:
+            - enabled: true
+              extra:
+                description: "Calculate a distance matrix from layout data.\n\nArgs:\n\
+                  \    layout_data: Parsed JSON-like layout dictionary.\n\nReturns:\n\
+                  \    A 2D list of integers representing the distance matrix. Each\
+                  \ row\n    is a list of integer distances between doors. The function\
+                  \ returns\n    the matrix directly (not wrapped in a dict) so the\
+                  \ transported\n    value is a plain Python list of lists."
+              parameters:
+                layout_data:
+                  auto: 1
+                  value: null
+              provider_name: mcp-matrix
+              provider_show_name: matrix
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                input_schema:
+                  additionalProperties: true
+                  title: Layout Data
+                  type: object
+                label:
+                  en_US: layout_data
+                  ja_JP: layout_data
+                  pt_BR: layout_data
+                  zh_Hans: layout_data
+                llm_description: ''
+                max: null
+                min: null
+                name: layout_data
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: object
+              settings: {}
+              tool_description: "Calculate a distance matrix from layout data.\n\n\
+                Args:\n    layout_data: Parsed JSON-like layout dictionary.\n\nReturns:\n\
+                \    A 2D list of integers representing the distance matrix. Each\
+                \ row\n    is a list of integer distances between doors. The function\
+                \ returns\n    the matrix directly (not wrapped in a dict) so the\
+                \ transported\n    value is a plain Python list of lists."
+              tool_label: matrix_calculation
+              tool_name: matrix_calculation
+              type: mcp
+            - enabled: false
+              extra:
+                description: "Return the sum of numbers in the list.\n\nArgs:\n  \
+                  \  xs: A list of float numbers.\n\nReturns:\n    The sum of the\
+                  \ numbers in the list."
+              parameters:
+                xs:
+                  auto: 1
+                  value: null
+              provider_name: mcp-cal
+              provider_show_name: calculation
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                input_schema:
+                  items:
+                    type: number
+                  title: Xs
+                  type: array
+                label:
+                  en_US: xs
+                  ja_JP: xs
+                  pt_BR: xs
+                  zh_Hans: xs
+                llm_description: ''
+                max: null
+                min: null
+                name: xs
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: array
+              settings: {}
+              tool_description: "Return the sum of numbers in the list.\n\nArgs:\n\
+                \    xs: A list of float numbers.\n\nReturns:\n    The sum of the\
+                \ numbers in the list."
+              tool_label: sum_array
+              tool_name: sum_array
+              type: mcp
+            - enabled: false
+              extra:
+                description: "Return the arithmetic mean of the numbers in the list,\
+                  \ or None if empty.\n\nArgs:\n    xs: A list of float numbers.\n\
+                  \nReturns:\n    The mean value if the list is not empty, otherwise\
+                  \ None."
+              parameters:
+                xs:
+                  auto: 1
+                  value: null
+              provider_name: mcp-cal
+              provider_show_name: calculation
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                input_schema:
+                  items:
+                    type: number
+                  title: Xs
+                  type: array
+                label:
+                  en_US: xs
+                  ja_JP: xs
+                  pt_BR: xs
+                  zh_Hans: xs
+                llm_description: ''
+                max: null
+                min: null
+                name: xs
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: array
+              settings: {}
+              tool_description: "Return the arithmetic mean of the numbers in the\
+                \ list, or None if empty.\n\nArgs:\n    xs: A list of float numbers.\n\
+                \nReturns:\n    The mean value if the list is not empty, otherwise\
+                \ None."
+              tool_label: avg_array
+              tool_name: avg_array
+              type: mcp
+            - enabled: false
+              extra:
+                description: "Return the maximum number in the list, or None if empty.\n\
+                  \nArgs:\n    xs: A list of float numbers.\n\nReturns:\n    The maximum\
+                  \ value if the list is not empty, otherwise None."
+              parameters:
+                xs:
+                  auto: 1
+                  value: null
+              provider_name: mcp-cal
+              provider_show_name: calculation
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                input_schema:
+                  items:
+                    type: number
+                  title: Xs
+                  type: array
+                label:
+                  en_US: xs
+                  ja_JP: xs
+                  pt_BR: xs
+                  zh_Hans: xs
+                llm_description: ''
+                max: null
+                min: null
+                name: xs
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: array
+              settings: {}
+              tool_description: "Return the maximum number in the list, or None if\
+                \ empty.\n\nArgs:\n    xs: A list of float numbers.\n\nReturns:\n\
+                \    The maximum value if the list is not empty, otherwise None."
+              tool_label: max_array
+              tool_name: max_array
+              type: mcp
+            - enabled: false
+              extra:
+                description: "Return the minimum number in the list, or None if empty.\n\
+                  \nArgs:\n    xs: A list of float numbers.\n\nReturns:\n    The minimum\
+                  \ value if the list is not empty, otherwise None."
+              parameters:
+                xs:
+                  auto: 1
+                  value: null
+              provider_name: mcp-cal
+              provider_show_name: calculation
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                input_schema:
+                  items:
+                    type: number
+                  title: Xs
+                  type: array
+                label:
+                  en_US: xs
+                  ja_JP: xs
+                  pt_BR: xs
+                  zh_Hans: xs
+                llm_description: ''
+                max: null
+                min: null
+                name: xs
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: array
+              settings: {}
+              tool_description: "Return the minimum number in the list, or None if\
+                \ empty.\n\nArgs:\n    xs: A list of float numbers.\n\nReturns:\n\
+                \    The minimum value if the list is not empty, otherwise None."
+              tool_label: min_array
+              tool_name: min_array
+              type: mcp
+            - enabled: false
+              extra:
+                description: "Perform basic arithmetic operations between two numbers.\n\
+                  \nArgs:\n    op: A string representing the operation ('+', '-',\
+                  \ '*', '/').\n    a: The first operand.\n    b: The second operand.\n\
+                  \nReturns:\n    The result of the operation, or None if division\
+                  \ by zero.\n\nRaises:\n    ValueError: If the operator is not supported."
+              parameters:
+                a:
+                  auto: 1
+                  value: null
+                b:
+                  auto: 1
+                  value: null
+                op:
+                  auto: 1
+                  value: null
+              provider_name: mcp-cal
+              provider_show_name: calculation
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: op
+                  ja_JP: op
+                  pt_BR: op
+                  zh_Hans: op
+                llm_description: ''
+                max: null
+                min: null
+                name: op
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: a
+                  ja_JP: a
+                  pt_BR: a
+                  zh_Hans: a
+                llm_description: ''
+                max: null
+                min: null
+                name: a
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: number
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: b
+                  ja_JP: b
+                  pt_BR: b
+                  zh_Hans: b
+                llm_description: ''
+                max: null
+                min: null
+                name: b
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: number
+              settings: {}
+              tool_description: "Perform basic arithmetic operations between two numbers.\n\
+                \nArgs:\n    op: A string representing the operation ('+', '-', '*',\
+                \ '/').\n    a: The first operand.\n    b: The second operand.\n\n\
+                Returns:\n    The result of the operation, or None if division by\
+                \ zero.\n\nRaises:\n    ValueError: If the operator is not supported."
+              tool_label: arithmetic
+              tool_name: arithmetic
+              type: mcp
+        agent_strategy_label: FunctionCalling
+        agent_strategy_name: function_calling
+        agent_strategy_provider_name: langgenius/agent/agent
+        desc: Compute transport distance matrix based on spatial information
+        meta:
+          minimum_dify_version: 1.7.0
+          version: 0.0.2
+        output_schema: null
+        plugin_unique_identifier: langgenius/agent:0.0.24@0274c08e62efaa28f6327e7bdba655e16559ec28d4f41f2fa3ef553e6327c0f6
+        selected: false
+        title: 'Agent: Data Processing'
+        tool_node_version: '2'
+        type: agent
+      height: 241
+      id: '1758190831472'
+      position:
+        x: 151.95590641828653
+        y: -16.64316187533123
+      positionAbsolute:
+        x: 151.95590641828653
+        y: -16.64316187533123
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1751027130269'
+          - img_layout
+        desc: Use Vision LLM to extract layout structure from image and to output
+          JSON data
+        model:
+          completion_params: {}
+          mode: chat
+          name: o3
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: 3a63bf68-d5fb-4e5e-881d-6c1f4ace308c
+          role: system
+          text: You are an expert in image understanding and structured data extraction.
+        - id: 1d90718a-4178-4051-b825-6fec65b1b679
+          role: user
+          text: "Please analyze the given factory layout diagram and extract its spatial\
+            \ structure into JSON format. The layout consists of multiple rooms, arranged\
+            \ in rows. \n\nEach room includes:\n- a horizontal length (in units shown\
+            \ in the diagram),\n- a standard width represented by room_height.  (consistent\
+            \ per row),\n- and a visible door represented by a orange dot on top side\
+            \ or bottom side.\n\nFollow these rules:\n1. The layout consists of multiple\
+            \ rooms, arranged in rows:\nroom_width should be a single value (not a\
+            \ list), representing the consistent width of all rooms (as shown in the\
+            \ diagram).\nrow_spacing should be a single value (not a list), representing\
+            \ the consistent vertical distance between all rows, as shown in the diagram's\
+            \ vertical scale.\n2. Each row contains multiple rooms.\n3. Each room\
+            \ must include:\n   - room_index: the name written inside the room (as\
+            \ shown in the image).\n   - room_lengths: horizontal length in the same\
+            \ unit as the diagram.\n   - doors: based on where the door is located\
+            \ in the current room, include it as: \"side\": \"N\" or \"side\": \"\
+            S\". \n4. For the door, the layout diagram is a top-down view, so “N”\
+            \ indicates the door is located at the top edge of the room (as shown\
+            \ in the diagram), which corresponds to the North/upward direction in\
+            \ the top-down view. “S” indicates the door is located at the bottom edge\
+            \ of the room, which corresponds to the South/downward direction in the\
+            \ top-down view. Locate the door carefully!\n5. Each room is labeled,\
+            \ extract them exactly as shown in the diagram.\n6. Output only JSON without\
+            \ adding additional comments or explanations."
+        - id: 7021595e-2ca9-4134-8f71-71aed35eb4cf
+          role: assistant
+          text: "This is an example of the correct output format for JSON:\n\n{\n\
+            \  \"layout\": {\n    \"room_width\": 20,\n    \"row_spacing\": 10,\n\
+            \    \"rows\": [\n      {\n        \"row_index\": 0,\n        \"room_lengths\"\
+            : [30, 40],\n        \"doors\": [\n          { \"room_index\": \"R1\"\
+            , \"side\": \"N\" },\n          { \"room_index\": \"R2\", \"side\": \"\
+            S\" }\n        ]\n      },\n      {\n        \"row_index\": 1,\n     \
+            \   \"room_lengths\": [25, 35],\n        \"doors\": [\n          { \"\
+            room_index\": \"H1\", \"side\": \"S\" },\n          { \"room_index\":\
+            \ \"H2\", \"side\": \"S\" }\n        ]\n      }\n    ]\n  }\n}"
+        selected: false
+        title: 'VLM: Layout Parser'
+        type: llm
+        variables: []
+        vision:
+          configs:
+            detail: high
+            variable_selector:
+            - '1751027130269'
+            - img_layout
+          enabled: true
+      height: 149
+      id: '1758192209952'
+      position:
+        x: 151.95590641828653
+        y: -209.74311417627536
+      positionAbsolute:
+        x: 151.95590641828653
+        y: -209.74311417627536
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    viewport:
+      x: 174.0845174987728
+      y: 337.1559886784817
+      zoom: 1.0320082494741294

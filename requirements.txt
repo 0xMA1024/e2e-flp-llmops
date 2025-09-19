@@ -1,0 +1,7 @@
+numpy==2.2.6
+fastmcp==2.12.2
+nevergrad==1.0.12
+matplotlib==3.10.3
+
+# Note: other packages visible in your environment (CUDA, torch, etc.) are not
+# required by the code in this repository and thus are intentionally omitted.
